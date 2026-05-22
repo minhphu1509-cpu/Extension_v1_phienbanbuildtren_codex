@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "AI Architecture Studio",
+  "description": "AI Rendering Control Center cho kiến trúc sư: tạo prompt, quản lý preset, upload ảnh và gửi sang ChatGPT, Gemini, Google Flow, Copilot, Meta AI, AI Studio.",
+  "version": "1.0.37",
+  "author": "Phu Dong - 0766771509",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Mở AI Architecture Studio",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_page": "options/index.html",
+  "permissions": [
+    "storage",
+    "tabs",
+    "clipboardWrite",
+    "sidePanel",
+    "unlimitedStorage",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://www.meta.ai/*",
+    "https://meta.ai/*",
+    "https://aistudio.google.com/*",
+    "https://zalo.me/*",
+    "https://img.vietqr.io/*",
+    "https://labs.google/*",
+    "https://flow.google/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https://img.vietqr.io;"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.meta.ai/*",
+        "https://meta.ai/*",
+        "https://aistudio.google.com/*",
+        "https://labs.google/fx/tools/flow*",
+        "https://labs.google/flow*",
+        "https://flow.google/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
